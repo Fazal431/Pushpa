@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pushpa — Apple TV Style Fan Page</title>
+  <meta name="description" content="Apple TV inspired fan page for Pushpa: The Rise — poster, trailer and info. Always link to legal sources." />
+  <style>
+    body{margin:0;font-family:Inter,system-ui,sans-serif;background:#071226;color:#e9f2fb}
+    h1{text-align:center;padding-top:20px}
+    iframe{width:100%;height:400px;border:0}
+  </style>
+</head>
+<body>
+  <h1>Pushpa: The Rise (2021)</h1>
+  <div style="max-width:900px;margin:20px auto;text-align:center;">
+    <img src="https://image.tmdb.org/t/p/original/r1yAzVQNbCbPTbB3GZFour9Qr0t.jpg" alt="Pushpa Poster" style="width:300px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)">
+    <p style="margin:20px 0;color:#a9b7c9;">A fan page inspired by Apple TV interface for Pushpa: The Rise — 2021 Indian Telugu-language action drama film.</p>
+    <button onclick="openTrailer()" style="padding:12px 20px;background:linear-gradient(90deg,#ff7a21,#ffb76b);color:#000;border:none;border-radius:10px;font-weight:600;cursor:pointer;">▶ Watch Trailer</button>
+  </div>
+  <div id="trailerModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:center;justify-content:center;z-index:100;">
+    <div style="max-width:800px;width:90%;background:#000;border-radius:10px;overflow:hidden;position:relative;">
+      <button onclick="closeTrailer()" style="position:absolute;right:10px;top:10px;background:transparent;color:#fff;font-size:20px;border:none;cursor:pointer;">✕</button>
+      <iframe id="ytplayer" src="https://www.youtube.com/embed/vD7pncDBf70?rel=0&autoplay=0" allowfullscreen title="Pushpa Trailer"></iframe>
+    </div>
+  </div>
+  <script>
+    const modal=document.getElementById('trailerModal');
+    const player=document.getElementById('ytplayer');
+    function openTrailer(){modal.style.display='flex';player.src=player.src.replace('autoplay=0','autoplay=1');}
+    function closeTrailer(){modal.style.display='none';player.src=player.src.replace('autoplay=1','autoplay=0');}
+    window.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.style.display==='flex')closeTrailer();});
+  </script>
+</body>
+</html>
